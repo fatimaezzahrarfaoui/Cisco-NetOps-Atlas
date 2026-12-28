@@ -44,3 +44,17 @@ Pour ne pas les écrire dans le code ni les publier dans Git. On peut les change
 
 **4. Quel risque avec verify=False en production ?**
 On ne vérifie plus l'identité du serveur : un attaquant placé au milieu (man-in-the-middle) peut se faire passer pour lui et voler les identifiants ou le jeton.
+
+## Niveau 2
+
+**1. Les trois ressources ont-elles la même structure JSON ? Laquelle est la plus difficile ?**
+Non. Les trois ont une clé `response`, mais son contenu diffère. La santé des clients est la plus difficile à lire : les valeurs sont imbriquées (`response`, puis `scoreDetail`, puis `scoreCategory.value`).
+
+**2. Combien de requêtes ? Comment aller plus vite ?**
+5 requêtes : le jeton, les équipements, la santé du réseau, la santé des clients et les incidents. Pour aller plus vite toutes les 5 minutes : réutiliser le jeton tant qu'il est valide, garder la connexion ouverte avec `requests.Session()` et lancer les lectures en parallèle.
+
+**3. Par rapport à SNMP, qu'apporte Catalyst Center ?**
+Avec SNMP, on interroge les équipements un par un et on interprète des valeurs brutes. Catalyst Center centralise les données, calcule des scores de santé, détecte les incidents avec une priorité et fournit tout en JSON par une seule API.
+
+**Preuve avec le seuil à 100**
+Sur la sandbox, le score réel est 100 : il n'est pas inférieur au seuil, donc aucune alerte. Le second rapport utilise les données du plan B (score 75) pour montrer l'alerte.
