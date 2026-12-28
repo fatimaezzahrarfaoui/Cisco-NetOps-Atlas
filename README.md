@@ -1,45 +1,38 @@
-# Cisco NetOps Atlas
+# Projet NetOps Atlas – Fatima Ezzahra Arfaoui (E55)
 
-## 1. Présentation du projet
+Outil Python qui inventorie, supervise et configure le réseau d'Atlas Distribution
+avec les API de Catalyst Center, d'un routeur IOS XE et de l'APIC (ACI).
 
-Cisco NetOps Atlas est un projet pratique consacré à l'administration, à la supervision et à l'automatisation des infrastructures réseau à l'aide des technologies Cisco.
+## Installation (Mac)
 
-## 2. Objectifs
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
+    cp .env.exemple .env
 
-- Découvrir les environnements Cisco Sandbox.
-- Comprendre l'utilisation des API réseau.
-- Manipuler les outils d'administration et d'automatisation.
-- Réaliser des tests et documenter les résultats obtenus.
+## Fichier .env
 
-## 3. Environnement technique
+Renseigner `ETUDIANT`, puis les adresses et identifiants des trois sandboxes
+(`DNAC_*`, `XE_*`, `APIC_*`). Ce fichier ne doit jamais être publié dans Git.
 
-- Cisco DevNet Sandbox
-- Cisco Catalyst Center
-- Cisco Catalyst 8000V
-- Python
-- Postman
-- Git et GitHub
+## Commandes
 
-## 4. Structure du projet
+    python atlas.py -h
+    python atlas.py inventaire
+    python atlas.py sante
+    python atlas.py deployer
+    python atlas.py etat
+    python atlas.py nettoyer
 
-- `planb/`
-- `postman/`
-- `commun.py`
-- `requirements.txt`
-- `.env.exemple`
-- `.gitignore`
-- `README.md`
+`deployer` et `nettoyer` peuvent être relancées sans erreur ni doublon.
 
-## 5. Installation
+## Mode plan B
 
-1. Cloner le dépôt GitHub.
-2. Créer un environnement virtuel Python.
-3. Installer les dépendances avec `pip install -r requirements.txt`.
-4. Copier `.env.exemple` vers `.env`.
-5. Configurer les paramètres avec les informations fournies par Cisco Sandbox.
+Mettre `PLAN_B=1` dans `.env` : les réponses du dossier `planb` sont utilisées et
+les écritures sont simulées.
 
-**Attention :** Le fichier `.env` contient des informations confidentielles et ne doit jamais être publié sur GitHub.
+## Preuves
 
-## 6. Progression du projet
-
-Les différentes étapes seront documentées progressivement avec les commandes utilisées, les captures d'écran, les configurations et les résultats obtenus.
+`captures/rapport_seuil100.md` : la sandbox avait un score de 100, qui n'est pas
+inférieur au seuil. Ce rapport a donc été produit avec les données du plan B
+(score 75) pour montrer l'alerte.
