@@ -1,0 +1,23 @@
+# Secrets and environment variables
+.env
+.env.*
+
+# Keep the example template
+!.env.exemple
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# macOS
+.DS_Store
+
+# Project data
+*.csv
+rapport_sante.md
+
+# Authentication responses - never publish
+planb/aci_login.json
+planb/dnac_token.json
