@@ -75,3 +75,17 @@ Oui, `ietf-interfaces` avec `ietf-ip`. Les données sont les mêmes ; seuls le p
      description Projet Atlas - etudiant E55
      ip address 10.100.55.1 255.255.255.255
 La configuration créée par l'API apparaît dans la CLI comme si elle avait été tapée à la main.
+
+## Niveau 4
+
+**1. En lançant `deployer` deux fois, que se passe-t-il ? Pourquoi est-ce une qualité ?**
+Les deux fois, HTTP 200, sans erreur ni doublon : l'APIC compare le modèle à l'existant. C'est l'idempotence : on peut relancer le script sans risque.
+
+**2. Quel EPG fournit le contrat, lequel le consomme ? Et un flux HTTP de web vers db ?**
+`db` fournit le contrat `web-vers-db`, `web` le consomme. Un flux HTTP (TCP 80) est bloqué : seul TCP 5432 (PostgreSQL) est autorisé.
+
+**3. Quel lien entre l'interface de l'APIC et le JSON ?**
+Chaque objet du JSON apparaît dans l'arbre de l'interface, avec le même nom et la même hiérarchie : tenant Atlas-E55, VRF, bridge domain, profil applicatif, EPG et contrat.
+
+**4. Par rapport au niveau 3, intention ou configuration d'équipements ?**
+Ici on décrit une intention : ce que l'application doit avoir, et le contrôleur l'applique au réseau. Au niveau 3, on configurait directement un équipement précis.

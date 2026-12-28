@@ -1,0 +1,7 @@
+Atlas-E55 : supprimé (HTTP 200)
+Atlas-E55 : déployé (HTTP 200)
+  Contrat web-vers-db
+  Bridge domain bd-boutique
+  EPG db
+  EPG web
+  VRF vrf-prod

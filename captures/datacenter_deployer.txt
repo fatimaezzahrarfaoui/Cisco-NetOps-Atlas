@@ -1,0 +1,7 @@
+20 tenants sur l'APIC : common, mgmt, infra, MADA, RTN, oneaciapp, ABDO-TENANT, DOC_NET, TN_TIENTC_PROD, alex_tenant, LAB-TENANT, WESALE, COPASA, TEST1, Atlas-E99, my_tenant_using_terraform_new, JMUN_DevNetAcademy, tl3_lab_9b83e4e5, Atlas-E66, Atlas-E57
+Atlas-E55 : déployé (HTTP 200)
+  Contrat web-vers-db
+  Bridge domain bd-boutique
+  EPG db
+  EPG web
+  VRF vrf-prod
