@@ -58,3 +58,20 @@ Avec SNMP, on interroge les équipements un par un et on interprète des valeurs
 
 **Preuve avec le seuil à 100**
 Sur la sandbox, le score réel est 100 : il n'est pas inférieur au seuil, donc aucune alerte. Le second rapport utilise les données du plan B (score 75) pour montrer l'alerte.
+
+## Niveau 3
+
+**1. En lançant `creer` deux fois, quels codes HTTP ? Pourquoi différents ?**
+201 la première fois : la Loopback est créée. 204 la seconde : elle existe déjà, PUT la remplace par le même contenu, sans corps de réponse.
+
+**2. PUT, PATCH ou POST ?**
+PUT crée ou remplace la ressource à une URL précise ; on peut le relancer sans problème. PATCH modifie seulement les champs envoyés. POST crée un nouvel objet sous le parent ; le relancer provoque une erreur de conflit (409).
+
+**3. RESTCONF (JSON) et NETCONF (XML) : même modèle YANG ?**
+Oui, `ietf-interfaces` avec `ietf-ip`. Les données sont les mêmes ; seuls le protocole et l'encodage changent.
+
+**4. Que montre `show running-config interface Loopback155` ?**
+    interface Loopback155
+     description Projet Atlas - etudiant E55
+     ip address 10.100.55.1 255.255.255.255
+La configuration créée par l'API apparaît dans la CLI comme si elle avait été tapée à la main.

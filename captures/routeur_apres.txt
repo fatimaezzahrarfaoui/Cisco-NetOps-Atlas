@@ -1,0 +1,7 @@
+Routeur : Cat8kv
+Interface           Adresse                         Active  Description
+GigabitEthernet1    10.10.20.148/255.255.255.0      True    
+GigabitEthernet2    -/-                             False   
+GigabitEthernet3    -/-                             False   
+Loopback155         10.100.55.1/255.255.255.255     True    Projet Atlas - etudiant E55
+Loopback157         10.100.57.1/255.255.255.255     True    Projet Atlas - etudiant E57
